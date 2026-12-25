@@ -154,7 +154,9 @@ function layout(){
   });
 }
 layout();
-let lw = innerWidth, rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (innerWidth !== lw){ lw = innerWidth; layout(); } }, 150); });
+/* Recalcular solo si cambia el ANCHO real de la página (no el alto: la barra del celular no molesta al bajar) */
+let lw = $('#main').clientWidth;
+new ResizeObserver(() => { const w = $('#main').clientWidth; if (w !== lw){ lw = w; layout(); } }).observe($('#main'));
 
 /* Enlace directo a una sección: ir cuando ya están las medidas y la letra */
 const ir = () => { const t = location.hash && document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView({behavior:'instant'}); };
