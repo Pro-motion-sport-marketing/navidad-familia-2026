@@ -146,7 +146,8 @@ $('#tot').textContent = `${nf} fotos y ${nv} videos`;
 function layout(){
   const T = innerWidth < 520 ? 190 : innerWidth < 900 ? 250 : 340, G = 6;
   document.querySelectorAll('.grid').forEach(g => {
-    const W = g.clientWidth; let row = [], sum = 0;
+    const W = Math.floor(g.getBoundingClientRect().width);   // clientWidth redondea hacia arriba y rompe la fila
+    let row = [], sum = 0;
     const put = last => { let h = (W - G*(row.length-1)) / sum; if (last) h = Math.min(h, T * 1.15);
       row.forEach(o => { o.el.style.width = Math.floor(o.r*h*100)/100 - .02 + 'px'; o.el.style.height = Math.round(h) + 'px'; }); row = []; sum = 0; };
     [...g.children].forEach(el => { const f = FLAT[el.dataset.i], r = f.w/f.h; row.push({el, r}); sum += r; if (sum*T + G*(row.length-1) >= W) put(false); });
